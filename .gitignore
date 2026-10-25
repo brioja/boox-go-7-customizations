@@ -1,0 +1,26 @@
+# Device backups and generated files
+*.backup*
+*.bak
+*.db
+*.db-*
+*.log
+.DS_Store
+__pycache__/
+
+# Supply fonts and dictionaries separately
+*.ttf
+*.otf
+*.dict
+*.dict.dz
+*.idx
+*.syn
+*.bgl
+*.mdx
+*.mdd
+
+# Personal device data
+Android/
+.ksync/
+.noteCache/
+.noteResource/
+.thumbnails/
