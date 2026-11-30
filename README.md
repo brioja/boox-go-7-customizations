@@ -8,7 +8,7 @@ Personal dictionary styling and setup notes from a BOOX Go 7. These files were e
 
 - 15px text and 1.3 line height within `.mw-parser-output` dictionary entries.
 - Compact paragraph and heading spacing.
-- Definition terms floated beside indented definitions.
+- Definition terms floated beside indented definitions. The number deliberately has no `clear: left`: BOOX's engine misplaces a cleared float when a new `<dl>` follows one ending in a list, dropping "2" below its definition (seen on `cubrirse` and `desaparecer`).
 
 The selectors target Wikcionario HTML containing `.mw-parser-output`. Other dictionaries may use different markup. The fixed text size uses `!important` and can override text sizing controls for matching content; edit the CSS to choose a different size.
 
