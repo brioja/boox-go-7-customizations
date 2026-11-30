@@ -6,7 +6,7 @@ Personal dictionary styling and setup notes from a BOOX Go 7. These files were e
 
 [`css/wikcionario-compact.css`](css/wikcionario-compact.css) contains only the custom CSS additions, rather than a copy of BOOX's bundled stylesheet. It provides:
 
-- 13px text and 1.3 line height within `.mw-parser-output` dictionary entries.
+- 15px text and 1.3 line height within `.mw-parser-output` dictionary entries.
 - Compact paragraph and heading spacing.
 - Definition terms floated beside indented definitions.
 
@@ -29,6 +29,31 @@ Do not replace the entire original stylesheet with this snippet. Both files on t
 
 To undo the change, restore your saved originals. If you have made further edits since installation, remove just the appended rules instead.
 
+## reader.dict definition font size
+
+[`css/dictionary-font-size.css`](css/dictionary-font-size.css) sets BOOX dictionary
+content (`.keyword_explain` and its descendants) to 13px text and 1.3
+line height. Wikcionario has a separate 15px override. reader.dict uses plain HTML without Wikcionario's
+`.mw-parser-output` wrapper, so the Wikcionario-only rule does not match it.
+This rule applies to other dictionaries using BOOX's content wrapper as well.
+
+Back up and append this snippet once to all three existing files:
+
+```text
+Android/data/com.onyx.kreader/files/engine-resources/CSSNorm.css
+Android/data/com.onyx.dict/files/engine-resources/CSSNorm.css
+dicts/.onyxdict/onyxdict.css
+```
+
+Keep the existing Wikcionario rules. Close and reopen NeoReader and Dictionary
+(or restart the device), then check a reader.dict entry in both apps. Restore
+the backups or remove the appended snippet to undo it. The content selector
+avoids changing ordinary book text in the shared engine stylesheet.
+
+The snippet was installed on the connected device and all three files were
+read back to verify their contents. The user reported that it did not affect reader.dict sizing; use the app’s
+font settings for that dictionary.
+
 ## Spanish dictionary setup
 
 The source device has these StarDict dictionaries under `dicts/` in internal shared storage:
@@ -37,12 +62,29 @@ The source device has these StarDict dictionaries under `dicts/` in internal sha
 | --- | --- | --- |
 | `Wikcionario-es-es/` | Wikcionario Español-Español | https://xxyzz.github.io/wiktionary_stardict/ |
 | `reader-dict-es-es/` | reader.dict ES | https://www.reader-dict.com |
+| `koreader-dicts-es-es/` | Español - KOReader Dicts | https://danielgregorini.github.io/koreader-dicts/en/es-es/ |
 
 Obtain dictionaries from their providers and follow their installation and licensing instructions. Keep the related StarDict files together in a dictionary folder under `dicts/`, then select or scan for the dictionary in the device's dictionary settings. Exact menus may vary by firmware.
 
 The installed Wikcionario metadata identifies snapshot `2026-09-01`, author `xxyzz`, and declares CC BY-SA 4.0. The reader.dict metadata identifies a 2026 release and a copyright notice. Dictionary data and generated search indexes are not included in this repository; their redistribution terms have not been reviewed.
 
-The installed dictionary-specific `es-es.css` and BOOX `.onyxdict/onyxdict.css` matched their available backup copies. They are not included because those comparisons did not establish custom changes.
+The dictionary-specific `es-es.css` matched its available backup copy and is not included. The BOOX `.onyxdict/onyxdict.css` originally matched its backup; the reader.dict font override above was subsequently appended to it.
+
+### Third dictionary: KOReader Dicts Spanish
+
+Installed release `v1.2.0` from
+[DanielGregorini/koreader-dicts](https://github.com/DanielGregorini/koreader-dicts/releases/tag/v1.2.0)
+in `dicts/koreader-dicts-es-es/`. Its display name was changed from `es-es` to
+`Español - KOReader Dicts` for easier identification in BOOX's dictionary list.
+The archive includes its CC BY-SA 4.0 licence and attribution files; both were
+preserved. It draws from Wiktionary, so content overlaps with the other editions.
+
+The installed data contains 133,146 entries and 1,003,665 synonym/inflection
+index records. All definition offsets and synonym targets were checked, and
+copied files were read back and compared by SHA-256. Sample definitions for
+`casa`, `leer`, and `libro` were checked. App recognition and appearance still
+require checking on the device: reopen Dictionary and scan/select the new
+entry in dictionary settings if necessary.
 
 ## Fonts
 
@@ -57,6 +99,6 @@ Font binaries are not included, and this repository does not grant permission to
 
 ## Scope and verification
 
-The CSS snippet was checked against both installed app stylesheets and the reader's saved pre-customization backup. This confirms the extracted additions; it is not a visual test or a compatibility test on another device. No personal reading history, annotations, books, account settings, complete Android folders, or backup files are included.
+The original 13px Wikcionario snippet was checked against both installed app stylesheets and the reader's saved pre-customization backup. The subsequent 15px revision was installed in both app stylesheets and `.onyxdict/onyxdict.css`, with backups and read-back verification; its appearance still needs checking after reopening the apps. This confirms the extracted additions; it is not a visual test or a compatibility test on another device. No personal reading history, annotations, books, account settings, complete Android folders, or backup files are included.
 
 Firmware and app versions were not captured. When reporting compatibility, include your model, firmware, app version, and a dictionary entry that demonstrates the behavior, without personal information.

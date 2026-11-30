@@ -1,0 +1,7 @@
+/* BOOX dictionary definitions, including reader.dict's unwrapped HTML.
+ * Keep this scoped to dictionary content: CSSNorm.css also styles books.
+ */
+.keyword_explain, .keyword_explain * {
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+}
