@@ -66,7 +66,9 @@ The source device has these StarDict dictionaries under `dicts/` in internal sha
 
 Obtain dictionaries from their providers and follow their installation and licensing instructions. Keep the related StarDict files together in a dictionary folder under `dicts/`, then select or scan for the dictionary in the device's dictionary settings. Exact menus may vary by firmware.
 
-The installed Wikcionario metadata identifies snapshot `2026-09-01`, author `xxyzz`, and declares CC BY-SA 4.0. The reader.dict metadata identifies a 2026 release and a copyright notice. Dictionary data and generated search indexes are not included in this repository; their redistribution terms have not been reviewed.
+The installed Wikcionario is release `20261128` (snapshot `2026-11-01`), author `xxyzz`, CC BY-SA 4.0, installed 2026-12-01. Releases are built on the 15th of each month from a roughly monthly Wikcionario snapshot, so a Wikcionario edit reaches a release about 4–7 weeks later: download `es-es.tar.zst` from https://github.com/xxyzz/wiktionary_stardict/releases, replace the files in `dicts/Wikcionario-es-es/`, and delete the `*.dict.bgl.*.index` caches there so BOOX rebuilds them.
+
+Some entries (about 1% of the 2026-09-01 snapshot) have senses without definition text because the Wikcionario page is a stub. Fix the page on Wikcionario, and to see it before the next release, patch the local copy with [`tools/stardict_patch.py`](tools/stardict_patch.py) (`show DIR WORD`, then `set DIR WORD new.html`). A newer release overwrites hand patches; `encaramar` was patched this way on 2026-12-01. The reader.dict metadata identifies a 2026 release and a copyright notice. Dictionary data and generated search indexes are not included in this repository; their redistribution terms have not been reviewed.
 
 The dictionary-specific `es-es.css` matched its available backup copy and is not included. The BOOX `.onyxdict/onyxdict.css` originally matched its backup; the reader.dict font override above was subsequently appended to it.
 
