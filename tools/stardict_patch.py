@@ -4,6 +4,9 @@
   stardict_patch.py show DIR WORD
   stardict_patch.py set  DIR WORD NEW.html     # rewrites DIR/*.idx and DIR/*.dict.dz in place
 
+A headword with several index entries (e.g. one per part of speech) is
+addressed as WORD#N, N counting from 1 in index order; `show DIR WORD` lists them.
+
 The new HTML is appended to the data file and the index entry repointed; every
 other entry keeps its offset. Delete BOOX's *.dict.bgl.*.index caches on the
 device after copying, so the Dictionary app rebuilds them.
@@ -35,8 +38,13 @@ def main():
     base = glob.glob(d + '/*.ifo')[0][:-4]
     assert 'idxoffsetbits=64' not in open(base + '.ifo').read(), '64-bit idx not supported'
     idx, ents = read_idx(base + '.idx'); data = gzip.open(base + '.dict.dz').read()
+    word, _, nth = word.partition('#')
     hits = [e for e in ents if e[0] == word]
-    if len(hits) != 1: sys.exit(f'{word!r}: {len(hits)} index entries (need exactly 1)')
+    if nth: hits = hits[int(nth) - 1:int(nth)] if 0 < int(nth) <= len(hits) else []
+    if cmd == 'show' and len(hits) > 1:
+        for n, (_, off, sz, _) in enumerate(hits, 1): print(f'--- {word}#{n}'); print(data[off:off+sz].decode())
+        return
+    if len(hits) != 1: sys.exit(f'{word!r}: {len(hits)} index entries (need exactly 1; use WORD#N)')
     _, off, sz, p = hits[0]
     if cmd == 'show': print(data[off:off+sz].decode()); return
     nb = open(sys.argv[4], 'rb').read().strip()
