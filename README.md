@@ -88,6 +88,19 @@ copied files were read back and compared by SHA-256. Sample definitions for
 require checking on the device: reopen Dictionary and scan/select the new
 entry in dictionary settings if necessary.
 
+## EPUB word joiners and dictionary lookup
+
+Spanish EPUBs often glue a dialogue dash to the neighbouring word with an invisible U+2060 WORD JOINER (`malhumor&#x2060;—`). When a selection in NeoReader reaches the word's last letter, the joiner goes into the dictionary query and no definition panel opens; selecting all but the last letter opens the panel but looks up the wrong string. Confirmed on 2026-12-14 (firmware 4.3.1) by removing the joiner after `malhumor` and `contertulio` in *El refugio*: both then opened the panel. Reported to BOOX through the device's Feedback form the same day.
+
+Until NeoReader strips these characters itself, run [`tools/epub_strip_invisible.py`](tools/epub_strip_invisible.py) on every EPUB copied to the device. It removes U+2060, U+200B and U+FEFF from the book's (X)HTML and leaves everything else byte-for-byte the same; books with nothing to remove are left untouched:
+
+```sh
+python3 tools/epub_strip_invisible.py --backup ~/.local/share/boox-epub-originals \
+  "/run/user/1000/gvfs/mtp:host=…/Almacenamiento interno compartido/Books/"*.epub
+```
+
+On 2026-12-14 it removed 10,619 characters from the six books then on the device (1,117 to 3,286 each); the originals are in `~/.local/share/boox-epub-originals/`.
+
 ## Fonts
 
 The source device has these files in its internal-storage `fonts/` folder:
