@@ -95,11 +95,11 @@ Spanish EPUBs often glue a dialogue dash to the neighbouring word with an invisi
 Until NeoReader strips these characters itself, run [`tools/epub_strip_invisible.py`](tools/epub_strip_invisible.py) on every EPUB copied to the device. It removes U+2060, U+200B and U+FEFF from the book's (X)HTML and leaves everything else byte-for-byte the same; books with nothing to remove are left untouched:
 
 ```sh
-python3 tools/epub_strip_invisible.py --backup ~/.local/share/boox-epub-originals \
+python3 tools/epub_strip_invisible.py \
   "/run/user/1000/gvfs/mtp:host=…/Almacenamiento interno compartido/Books/"*.epub
 ```
 
-On 2026-12-14 it removed 10,619 characters from the six books then on the device (1,117 to 3,286 each); the originals are in `~/.local/share/boox-epub-originals/`.
+On 2026-12-14 it removed 10,619 characters from the six books then on the device (1,117 to 3,286 each); the originals stay in `~/Documents/libros/`, so no other backup is kept (`--backup DIR` makes one if a book is not there).
 
 ## Fonts
 
