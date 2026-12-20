@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""List words ahead of the reader whose every Wikcionario entry has no definition text.
+"""List words ahead of the reader whose every Wikcionario entry has no definition text,
+then the words the dictionary has no entry for at all.
 
   scan_ahead.py DICTDIR BOOK.epub ANCHOR
 
@@ -49,6 +50,22 @@ def main():
     rows = sorted(groups.items(), key=lambda g: min(first[w] for w in g[1]))
     for lemma, ws in rows:
         print(f'{min(first[w] for w in ws):7} x{sum(cnt[w] for w in ws):<3} {lemma:16} {",".join(sorted(ws, key=first.get))}')
+    # Forms no headword or .syn entry reaches at all (no Wikcionario page, or a form the
+    # build does not list). Leave out names (never written in lowercase in the rest of the
+    # book) and verb forms with attached pronouns (haberlo, déjalo: a known build gap).
+    lower = {w.lower() for w in byw}
+    known = lambda w: w in byw or w in lower
+    lowercase_seen = set(re.findall(r'\b[a-záéíóúüñ]+', txt[k:]))
+    unaccent = str.maketrans('áéíóú', 'aeiou')
+    def clitic(w):
+        for m in re.finditer(r'(?:me|te|se|nos|os)?(?:lo|la|le|los|las|les)$|(?:me|te|se|nos|os)$', w):
+            stem = w[:m.start()]
+            if len(stem) > 2 and (known(stem) or known(stem.translate(unaccent))): return True
+        return False
+    missing = sorted((w for w in cnt if not known(w) and w in lowercase_seen and not clitic(w)), key=first.get)
+    print(f'missing: {len(missing)}')
+    for w in missing:
+        print(f'{first[w]:7} x{cnt[w]:<3} {w}')
 
 if __name__ == '__main__':
     main()
