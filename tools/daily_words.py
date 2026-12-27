@@ -4,7 +4,7 @@
   daily_words.py POSITION        # reading position in %, e.g. 10.6
   daily_words.py done WORD...    # mark words as finished (published or declined)
 
-The number of pages for the day is random from 4 to 7, fixed for each date. Words come
+The number of pages for the day is random from 3 to 7, fixed for each date. Words come
 in reading order from POSITION on: first those with no usable definition or a misleading
 one (groups A and B), then the unclear ones (C). Typos (D) are only listed on request.
 """
@@ -22,7 +22,7 @@ def main():
         with open(DONE, 'a') as f: f.writelines(w + '\n' for w in words if w not in done)
         return
     pos = float(sys.argv[1]); today = datetime.date.today().isoformat()
-    n = random.Random(today).randint(4, 7)
+    n = random.Random(today).randint(3, 7)
     left = [r for r in rows if r['group'] in 'ABC' and r['lemma'] not in done]
     ahead = [r for r in left if (r['pct'] or 0) >= pos]
     ahead.sort(key=lambda r: (r['group'] == 'C', r['pct']))
