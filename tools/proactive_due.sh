@@ -6,5 +6,5 @@ now=$(date +%s)
 last=$(stat -c %Y "$stamp" 2>/dev/null || echo 0)
 hours=$(( (now - last) / 3600 ))
 [ "$hours" -lt 18 ] && exit 0
-msg="Proactive definitions are due (last batch ${hours} h ago; 18 h rule). Before anything else, tell Brandon in one line, then run the daily batch in the proactive-definitions memory: feedback check, new screenshots and anchor, position estimate, then tools/daily_words.py POSITION for the day's random 4-8 pages (screenshot fixes count toward it; check each live page first), each through DLE + Codex + preview + device patch, then ask his yes to publish. When the batch ends (published or declined), run tools/daily_words.py done WORD... and touch $stamp"
+msg="Proactive definitions are due (last batch ${hours} h ago; 18 h rule). Before anything else, tell Brandon in one line, then run the daily batch in the proactive-definitions memory: feedback check, new screenshots and anchor, position estimate, then tools/daily_words.py POSITION for the day's random 4-7 pages (screenshot fixes count toward it; check each live page first), each through DLE + Codex + preview + device patch, then ask his yes to publish. When the batch ends (published or declined), run tools/daily_words.py done WORD... and touch $stamp"
 jq -n --arg m "$msg" '{hookSpecificOutput:{hookEventName:"SessionStart",additionalContext:$m}}'
