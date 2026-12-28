@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Open Chromium (its installed Claude extension loads with it), then start the boox Claude session here.
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+
+# If Chromium is already open, this only adds a window to it.
+setsid -f chromium >/dev/null 2>&1 </dev/null
+
+# With no arguments, start the daily batch; any arguments replace that (e.g. ./start.sh --resume).
+if [ $# -eq 0 ]; then
+  set -- "Check the Boox for new screenshots, then run today's daily Wikcionario batch (proactive-definitions memory). Publish the day's pages from my Wikcionario account (Sibshops) without asking me, as long as there are no issues. If a page has an issue (Codex does not agree, a sense has no dictionary source, the live page changed since the draft, a patroller objected to or reverted our edits, or the wrong account is signed in), hold that page and tell me."
+fi
+
+# Same as the claude-idle alias in ~/.bashrc (aliases don't work in scripts).
+exec systemd-run --user --scope -p CPUWeight=idle -p IOWeight=1 nice -n 19 \
+  claude -n boox --chrome "$@"
